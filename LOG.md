@@ -55,32 +55,48 @@ Before proceeding to **Prioridad 1.1 ("Preparar el repositorio")** in [README.md
 
 ---
 
+## 2026-12-18 (Evening) — Transfer of 12 Repositories via `gh api`
+
+### Completed
+- Verified `gh auth status` (`febr3s` logged in with scopes: `gist`, `read:org`, `repo`, `workflow`).
+- Tested transfer on `febr3s/MOREL-layout` → verified at `morelrep/MOREL-layout` (`PUBLIC`, active).
+- Batch-transferred the remaining 11 non-colliding repos via `POST /repos/febr3s/<repo>/transfer` (`new_owner=morelrep`), all exiting `0`:
+  - `name_extractor`, `primerosl_scraper`, `Bolivar_scraper`, `description-extractor`, `wa-gbAPI-gatekeeping`, `zotero-uploader`, `wiki-retriever`, `github-automator`, `post_generator`, `BibAV_backup`, `LinkedArt`
+- Verified `morelrep` inventory: **31 repositories total** (**27 active**, **4 archived**).
+
+### New Findings
+- **`Governance` repository present:** An additional untagged active repo (`Governance`) now appears in `morelrep`, bringing the untagged active count to **14**.
+- **`zotero-skin` untouched:** Left `febr3s/zotero-skin` untransferred to avoid colliding with the existing `morelrep/zotero-skin`.
+
+---
+
 ## Next Steps
 
 ### 1. Transfer 13 Repositories from `febr3s` to `morelrep`
 
-All 13 repositories currently exist under `febr3s` as **public, unarchived, and untagged**.
+12 of 13 repositories were transferred on **2026-12-18** via `gh api --method POST repos/febr3s/<repo>/transfer -f new_owner=morelrep`. Only `zotero-skin` remains under `febr3s` pending collision resolution.
 
 | Done | Repository | Language | Fork | Description | Transfer URL | Notes |
 | :---: | --- | --- | :---: | --- | --- | --- |
-| [ ] | `MOREL-layout` | HTML | No | MOREL layout | https://github.com/febr3s/MOREL-layout/transfer | |
-| [ ] | `name_extractor` | Python | No | Python script to generate an index of places from a digitized book | https://github.com/febr3s/name_extractor/transfer | |
-| [ ] | `primerosl_scraper` | HTML | No | A scraper to store records for the digital collection Primeros Libros de las Américas | https://github.com/febr3s/primerosl_scraper/transfer | |
-| [ ] | `Bolivar_scraper` | Python | No | *(none)* | https://github.com/febr3s/Bolivar_scraper/transfer | |
-| [ ] | `description-extractor` | Python | No | *(none)* | https://github.com/febr3s/description-extractor/transfer | |
-| [ ] | `wa-gbAPI-gatekeeping` | Python | No | Working around Google Books API gatekeeping | https://github.com/febr3s/wa-gbAPI-gatekeeping/transfer | |
-| [ ] | `zotero-uploader` | JavaScript | No | Script to upload attachments to Archive.org using Zotero | https://github.com/febr3s/zotero-uploader/transfer | |
+| [x] | `MOREL-layout` | HTML | No | MOREL layout | https://github.com/febr3s/MOREL-layout/transfer | Transferred via `gh api` |
+| [x] | `name_extractor` | Python | No | Python script to generate an index of places from a digitized book | https://github.com/febr3s/name_extractor/transfer | Transferred via `gh api` |
+| [x] | `primerosl_scraper` | HTML | No | A scraper to store records for the digital collection Primeros Libros de las Américas | https://github.com/febr3s/primerosl_scraper/transfer | Transferred via `gh api` |
+| [x] | `Bolivar_scraper` | Python | No | *(none)* | https://github.com/febr3s/Bolivar_scraper/transfer | Transferred via `gh api` |
+| [x] | `description-extractor` | Python | No | *(none)* | https://github.com/febr3s/description-extractor/transfer | Transferred via `gh api` |
+| [x] | `wa-gbAPI-gatekeeping` | Python | No | Working around Google Books API gatekeeping | https://github.com/febr3s/wa-gbAPI-gatekeeping/transfer | Transferred via `gh api` |
+| [x] | `zotero-uploader` | JavaScript | No | Script to upload attachments to Archive.org using Zotero | https://github.com/febr3s/zotero-uploader/transfer | Transferred via `gh api` |
 | [ ] | `zotero-skin` | JavaScript | No | *(none)* | https://github.com/febr3s/zotero-skin/transfer | **Name collision:** `morelrep/zotero-skin` already exists (`lang=-`, already tagged). Compare and resolve before transferring. |
-| [ ] | `wiki-retriever` | Python | No | *(none)* | https://github.com/febr3s/wiki-retriever/transfer | |
-| [ ] | `github-automator` | JavaScript | No | *(none)* | https://github.com/febr3s/github-automator/transfer | |
-| [ ] | `post_generator` | Python | No | *(none)* | https://github.com/febr3s/post_generator/transfer | |
-| [ ] | `BibAV_backup` | — | No | Automatic backup for the group library behind bibav.org | https://github.com/febr3s/BibAV_backup/transfer | |
-| [ ] | `LinkedArt` | XSLT | Yes | Transforming IMA objects, creators, and exhibitions data to the Linked Art data model. | https://github.com/febr3s/LinkedArt/transfer | |
+| [x] | `wiki-retriever` | Python | No | *(none)* | https://github.com/febr3s/wiki-retriever/transfer | Transferred via `gh api` |
+| [x] | `github-automator` | JavaScript | No | *(none)* | https://github.com/febr3s/github-automator/transfer | Transferred via `gh api` |
+| [x] | `post_generator` | Python | No | *(none)* | https://github.com/febr3s/post_generator/transfer | Transferred via `gh api` |
+| [x] | `BibAV_backup` | — | No | Automatic backup for the group library behind bibav.org | https://github.com/febr3s/BibAV_backup/transfer | Transferred via `gh api` |
+| [x] | `LinkedArt` | XSLT | Yes | Transforming IMA objects, creators, and exhibitions data to the Linked Art data model. | https://github.com/febr3s/LinkedArt/transfer | Transferred via `gh api` |
 
 ### 2. Apply Topics & Clean Up Organization Inventory
-- [ ] Decide on and apply topics for `medios-resistencia` (e.g., `collection,pilot,cultural-heritage,digital-humanities` or `legacy` if retiring post-semester).
+- [ ] Resolve the `zotero-skin` collision (`febr3s/zotero-skin` vs. `morelrep/zotero-skin`) and transfer/consolidate as appropriate.
+- [ ] Decide on and apply topics for all **14** currently untagged active repos: `medios-resistencia`, `Governance`, and the 12 newly transferred repositories (`BibAV_backup`, `Bolivar_scraper`, `LinkedArt`, `MOREL-layout`, `description-extractor`, `github-automator`, `name_extractor`, `post_generator`, `primerosl_scraper`, `wa-gbAPI-gatekeeping`, `wiki-retriever`, `zotero-uploader`) using the 3-layer taxonomy (`role`, `lifecycle`, `domain`).
 - [ ] Confirm status of `BibAVe` (deleted, renamed, or moved elsewhere) and update [repos.txt](repos.txt) accordingly.
-- [ ] After transfers finish, classify and tag all 13 transferred repositories using the 3-layer taxonomy (`role`, `lifecycle`, `domain`).
+- [ ] Update local git remotes (`git remote set-url origin https://github.com/morelrep/<repo>.git`) for any transferred repos cloned locally.
 - [ ] Archive remaining active `legacy` repos (`morel-local-generator`, `morel-no-code-generator`) if ready.
 - [ ] Optionally remove the 4 extra topics on archived `morel-theme-generator`.
 - [ ] Optionally create `morelrep/.github/profile/README.md` with an overview table of the consolidated organization (deciding whether to omit private `store-guides`).
