@@ -10,7 +10,7 @@ Before proceeding to **Prioridad 1.1 ("Preparar el repositorio")** in [README.md
 
 ### Completed
 - Adopted a **3-layer GitHub Repository Topic taxonomy** (instead of renaming repos):
-  1. **Role (1 per repo):** `core`, `collection`, `module`, `script`, `fork`, `meta`
+  1. **Role (1-2 per repo):** `core`, `collection`, `module`, `script`, `fork`, `meta`
   2. **Lifecycle Stage (1 per repo):** `production`, `development`, `pilot`, `planning`, `legacy`
   3. **Domain / Ecosystem (2–5 per repo):** `cultural-heritage`, `digital-heritage`, `digital-archive`, `digital-humanities`, `glam`, `collections`, `metadata`, `zotero`, `zotero-plugin`, `nodejs`, `open-source`, `governance`
 - Applied topics across 17 repositories in `morelrep`.
@@ -93,13 +93,13 @@ Before proceeding to **Prioridad 1.1 ("Preparar el repositorio")** in [README.md
 | [x] | `LinkedArt` | XSLT | Yes | Transforming IMA objects, creators, and exhibitions data to the Linked Art data model. | https://github.com/febr3s/LinkedArt/transfer | Transferred via `gh api` |
 
 ### 2. Apply Topics & Clean Up Organization Inventory
-- [ ] Resolve the `zotero-skin` collision (`febr3s/zotero-skin` vs. `morelrep/zotero-skin`) and transfer/consolidate as appropriate.
-- [ ] Decide on and apply topics for all **14** currently untagged active repos: `medios-resistencia`, `Governance`, and the 12 newly transferred repositories (`BibAV_backup`, `Bolivar_scraper`, `LinkedArt`, `MOREL-layout`, `description-extractor`, `github-automator`, `name_extractor`, `post_generator`, `primerosl_scraper`, `wa-gbAPI-gatekeeping`, `wiki-retriever`, `zotero-uploader`) using the 3-layer taxonomy (`role`, `lifecycle`, `domain`).
-- [ ] Confirm status of `BibAVe` (deleted, renamed, or moved elsewhere) and update [repos.txt](repos.txt) accordingly.
-- [ ] Update local git remotes (`git remote set-url origin https://github.com/morelrep/<repo>.git`) for any transferred repos cloned locally.
-- [ ] Archive remaining active `legacy` repos (`morel-local-generator`, `morel-no-code-generator`) if ready.
-- [ ] Optionally remove the 4 extra topics on archived `morel-theme-generator`.
-- [ ] Optionally create `morelrep/.github/profile/README.md` with an overview table of the consolidated organization (deciding whether to omit private `store-guides`).
+- [ ] Resolve the `zotero-skin` collision (`febr3s/zotero-skin` vs. `morelrep/zotero-skin`) and transfer/consolidate as appropriate. <!-- febr3s/zotero-skin is the correct repo, use that -->
+- [ ] Decide on and apply topics for all **14** currently untagged active repos: `medios-resistencia`, `Governance`, and the 12 newly transferred repositories (`BibAV_backup`, `Bolivar_scraper`, `LinkedArt`, `MOREL-layout`, `description-extractor`, `github-automator`, `name_extractor`, `post_generator`, `primerosl_scraper`, `wa-gbAPI-gatekeeping`, `wiki-retriever`, `zotero-uploader`) using the 3-layer taxonomy (`role`, `lifecycle`, `domain`). <!-- Answered in the prompt -->
+- [ ] Confirm status of `BibAVe` (deleted, renamed, or moved elsewhere) and update [repos.txt](repos.txt) accordingly. <!-- Deleted -->
+- [ ] Update local git remotes (`git remote set-url origin https://github.com/morelrep/<repo>.git`) for any transferred repos cloned locally. <!-- I'll do it as needed -->
+- [ ] Archive remaining active `legacy` repos (`morel-local-generator`, `morel-no-code-generator`) if ready.<!-- To my understanding, archiving them affects the fork tree to which they belong -->
+- [ ] Optionally remove the 4 extra topics on archived `morel-theme-generator`. <!-- What? -->
+- [ ] Optionally create `morelrep/.github/profile/README.md` with an overview table of the consolidated organization (deciding whether to omit private `store-guides`). <!-- Awesome, but later -->
 
 ### 3. Proceed to Prioridad 1.1 ("Preparar el repositorio")
 Once the organization is consolidated and tagged, move on to **Prioridad 1** in [README.md](README.md):

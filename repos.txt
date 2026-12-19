@@ -6,8 +6,6 @@ morelcoop.github.io, "core, production, cultural-heritage, digital-heritage, dig
 queridogeneral, "collection, pilot, cultural-heritage, digital-humanities"
 
 dariah, "collection, pilot, cultural-heritage, digital-humanities"
-medios-resistencia, 
-BibAVe
 morel-theme, "core, legacy, cultural-heritage, digital-heritage"
 morel-local-generator, "core, legacy, cultural-heritage, digital-heritage"
 morel-theme-generator, "core, legacy, cultural-heritage, digital-heritage"
@@ -16,6 +14,18 @@ early-books, "collection, pilot, cultural-heritage, digital-humanities"
 about, "fork planning cultural-heritage"
 morel-theme-generator-test, "core, legacy, cultural-heritage, digital-heritage"
 store-guides, "meta, production, open-source, governance"
+
+`BibAV_backup`, "meta, collection, production, cultural-heritage, digital-humanities, zotero"
+`Bolivar_scraper`, "script, collection, pilot, cultural-heritage, digital-humanities, zotero"
+`MOREL-layout`, "core, legacy, cultural-heritage, digital-heritage, zotero"
+`description-extractor`, "script, pilot, zotero, zotero-plugin, glam"
+`github-automator`, "module, pilot, zotero, zotero-plugin, nodejs, glam"
+`post_generator`, "script, pilot, cultural-heritage, digital-humanities, zotero"
+`primerosl_scraper`, "module, collection, planning, cultural-heritage, digital-humanities"
+`wa-gbAPI-gatekeeping`, "script, pilot, cultural-heritage, digital-humanities, zotero"
+`wiki-retriever`, "script, pilot, cultural-heritage, digital-humanities, zotero"
+`zotero-uploader`, "script, pilot, cultural-heritage, digital-humanities, zotero, zotero-plugin"
+
 
 morelrep.github.io, "core, production, cultural-heritage, digital-heritage, digital-archive, glam"
 morel-no-code-generator, "core, legacy, cultural-heritage, digital-heritage"
