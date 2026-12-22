@@ -111,7 +111,9 @@ Before proceeding to **Prioridad 1.1 ("Preparar el repositorio")** in [README.md
 - Tagged `morelrep/Governance` (`PUBLIC`, active) with `governance`, `meta`, `open-source`, `production`.
 - Verified `morelrep/medios-resistencia` was detached from the `morel-no-code-generator` fork tree (`isFork: false`, `parent: null`), then transferred it to **`febr3s/medios-resistencia`** (`PUBLIC`, active) via `POST /repos/morelrep/medios-resistencia/transfer`.
 - Archived `morelrep/morel-local-generator` (`isArchived: true`, `forkCount: 0`). Left `morelrep/morel-no-code-generator` active (`isArchived: false`, `forkCount: 10`) because it still holds current install instructions.
-- Verified `morelrep` now has **29 repositories total** (**23 active**, **6 archived**) — **0 untagged repositories remain**.
+- Updated topics on `morelrep/zotero-uploader` (`pilot` → `development`) and `morelrep/wiki-retriever` (`pilot` → `planning`, added `collection`).
+- Archived `morelrep/early-books` (`isArchived: true`).
+- Verified `morelrep` now has **29 repositories total** (**22 active**, **7 archived**) — **0 untagged repositories remain**.
 
 ---
 
@@ -145,12 +147,12 @@ All 13 transfers were executed via `gh api --method POST repos/febr3s/<repo>/tra
 - [x] Confirm status of `BibAVe` (deleted; removed from [repos.txt](repos.txt)).
 - [ ] Update local git remotes as needed (`git remote set-url origin https://github.com/morelrep/<repo>.git`) — *user will handle as needed*.
 - [x] Archive `morelrep/morel-local-generator` (`forkCount: 0`).
-- [ ] Move install instructions from `morelrep/morel-no-code-generator` into canonical `core` repo **`morelrep.github.io`**, then decide on archiving `morel-no-code-generator`.
+- [ ] Consolidate install instructions from `morelrep/morel-no-code-generator` (current target of `morelrep.github.io`) into canonical core in development **`morel-no-code-generator-dev`**, then decide on redirecting `morelrep.github.io` and archiving `morel-no-code-generator`.
 - [ ] *(Optional)* Review pre-existing extra topics on archived `morel-theme-generator` (`content-management`, `digital-humanities`, `metadata`, `zotero`) — *safe to leave as-is*.
 
-### 3. Org Profile README & Ecosystem Index (Before Prioridad 1.1)
-- [ ] Review and refine bilingual draft [org-profile-README.md](org-profile-README.md) (Spanish first with `#english-version` anchor link; excludes private `store-guides`), then publish to `morelrep/.github/profile/README.md`.
-- [ ] Plan and build an **MkDocs** ecosystem index site inspired by [GLAM Workbench](https://glam-workbench.net/) in `morelrep.github.io` to unify tools, extensions, pipelines, collections, and documentation.
+### 3. Org Profile README, Ecosystem Index & Priorities Reorganization (Before Prioridad 1.1)
+- [ ] Review and publish bilingual draft [org-profile-README.md](org-profile-README.md) (updated 2026-12-21 with all review comments applied in Spanish & English; comments removed) to `morelrep/.github/profile/README.md`.
+- [ ] Follow the reorganized **Prioridad 0** checklist in [README.md](README.md) (upload companion repo for `github-automator`, rename `wa-gbAPI-gatekeeping`, retire `Governance` & `about`, set up Zenodo / `CITATION.cff` / `codemeta.json` soon, and plan the **MkDocs** portal inspired by [GLAM Workbench](https://glam-workbench.net/)).
 
 ### 4. Proceed to Prioridad 1.1 ("Preparar el repositorio")
 Once the organization is consolidated and tagged, move on to **Prioridad 1** in [README.md](README.md):
