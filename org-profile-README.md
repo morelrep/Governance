@@ -23,7 +23,7 @@ flowchart LR
 
 | Si buscas... | Punto de entrada |
 | :--- | :--- |
-| **Publicar una colección desde Zotero** | [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) *(núcleo canónico en construcción)* · versión vigente con guía de instalación en [`morel-no-code-generator`](https://github.com/morelrep/morel-no-code-generator) (adonde redirige actualmente [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io)) |
+| **Publicar una colección desde Zotero** | [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) *(núcleo canónico en construcción)* · versión vigente con guía de instalación en [`MOREL-constructor`](https://github.com/morelrep/MOREL-constructor) (destino de [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io)) |
 | **Explorar bibliotecas creadas con MOREL** | **[bibav.org](https://bibav.org)** ([`BibAV`](https://github.com/morelrep/BibAV)) · **[blawit.org](https://blawit.org)** ([`BLAWiT`](https://blawit.org))· **[morel.la](https://morel.la)** ([`morelcoop.github.io`](https://github.com/morelrep/morelcoop.github.io)) |
 | **Extender Zotero o reconciliar metadatos** | [`zotero-viaf-reconciler`](https://github.com/morelrep/zotero-viaf-reconciler) *(en producción)* · en desarrollo: [`zotero-skin`](https://github.com/morelrep/zotero-skin), [`zotero-uploader`](https://github.com/morelrep/zotero-uploader), [`github-automator`](https://github.com/morelrep/github-automator) |
 | **Conocer la gobernanza o contribuir** | [Contribuir, gobernanza y citar ↓](#contribuir-gobernanza-y-citar) |
@@ -37,8 +37,8 @@ flowchart LR
 | Repositorio | Estado | Descripción |
 | :--- | :--- | :--- |
 | [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) | `production` | **Núcleo canónico en construcción:** evolución activa del generador de bibliotecas MOREL (*Mobile Open Resilient Electronic Libraries*). |
-| [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io) | `production` | Dominio índice de MOREL; actualmente redirige a `morel-no-code-generator`. |
-| [`morel-no-code-generator`](https://github.com/morelrep/morel-no-code-generator) | `legacy` | Versión vigente con instrucciones de instalación (el destino actual de `morelrep.github.io`). |
+| [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io) | `production` | Dominio índice de MOREL; redirige a `MOREL-constructor`. |
+| [`MOREL-constructor`](https://github.com/morelrep/MOREL-constructor) | `legacy` | Versión vigente con instrucciones de instalación *(anteriormente `morel-no-code-generator`)*. |
 | [`morelcoop.github.io`](https://github.com/morelrep/morelcoop.github.io) | `production` | Sitio actual de **[morel.la](https://morel.la)**: versión temprana y rudimentaria de MOREL; a futuro consolidará todos los archivos construidos con la plataforma. |
 | [`MOREL-layout`](https://github.com/morelrep/MOREL-layout) | `legacy` | Plantilla / *layout* de referencia para sitios MOREL. |
 
@@ -54,7 +54,7 @@ flowchart LR
 | Repositorio | Estado | Rol | Descripción |
 | :--- | :--- | :--- | :--- |
 | [`zotero-viaf-reconciler`](https://github.com/morelrep/zotero-viaf-reconciler) | `production` | `script` | Reconciliación de metadatos de Zotero con catálogos de autoridades (VIAF). |
-| [`wa-gbAPI-gatekeeping`](https://github.com/morelrep/wa-gbAPI-gatekeeping) | `pilot` | `script` | Toolkit en Python que consulta autores en Wikidata según la ley de dominio público de un país, busca sus obras en la API de Google Books, filtra únicamente los PDF descargables y exporta CSV listo para Zotero y MOREL. |
+| [`MOREL-patrimonia`](https://github.com/morelrep/MOREL-patrimonia) | `pilot` | `script` | Toolkit en Python que consulta autores en Wikidata según la ley de dominio público de un país, busca sus obras en la API de Google Books, filtra únicamente los PDF descargables y exporta CSV listo para Zotero y MOREL *(anteriormente `wa-gbAPI-gatekeeping`)*. |
 | [`primerosl_scraper`](https://github.com/morelrep/primerosl_scraper) | `planning` | `script` + `collection` | Scraper en Python que extrae más de 23 campos de metadatos desde páginas HTML guardadas de *Primeros Libros de las Américas* ([primeroslibros.org](https://primeroslibros.org)) y los exporta a CSV. |
 | [`Bolivar_scraper`](https://github.com/morelrep/Bolivar_scraper) | `pilot` | `script` + `collection` | Script de recopilación de registros documentales asociados al corpus de Bolívar. |
 | [`wiki-retriever`](https://github.com/morelrep/wiki-retriever) | `planning` | `script` + `collection` | Recuperación automatizada de datos desde Wikimedia / Wikidata *(dependiente de una colección)*. |
@@ -74,7 +74,7 @@ flowchart LR
 | [`BibAV_backup`](https://github.com/morelrep/BibAV_backup) | `production` | `meta` + `collection` | Respaldo automático de la biblioteca de grupo de Zotero detrás de [bibav.org](https://bibav.org) *(dependiente de la colección, no es una colección en sí misma)*. |
 
 <details>
-<summary><strong>Archivo histórico y repositorios en proceso de retiro (7 archivados, 2 por eliminar)</strong></summary>
+<summary><strong>Archivo histórico y repositorios en proceso de retiro (9 archivados)</strong></summary>
 
 | Repositorio | Estado | Etiquetas | Nota |
 | :--- | :--- | :--- | :--- |
@@ -85,8 +85,8 @@ flowchart LR
 | [`morel-theme`](https://github.com/morelrep/morel-theme) | archivado | `core`, `legacy` | Tema Jekyll previo de MOREL. |
 | [`content-creator`](https://github.com/morelrep/content-creator) | archivado | `module`, `legacy` | Módulo previo de generación de contenido para MOREL. |
 | [`zotero-skin-old`](https://github.com/morelrep/zotero-skin-old) | archivado | `module`, `production` | Placeholder previo de `zotero-skin` (conserva `LICENSE` y `README.md` originales). |
-| [`Governance`](https://github.com/morelrep/Governance) | por eliminar | `meta`, `production` | Gobernanza consolidada en [Contribuir, gobernanza y citar](#contribuir-gobernanza-y-citar). |
-| [`about`](https://github.com/morelrep/about) | por eliminar | `fork`, `planning` | *Fork* de tema Jekyll en desuso. |
+| [`Governance`](https://github.com/morelrep/Governance) | archivado (por eliminar) | `meta`, `production` | Gobernanza consolidada en [Contribuir, gobernanza y citar](#contribuir-gobernanza-y-citar). |
+| [`about`](https://github.com/morelrep/about) | archivado (por eliminar) | `fork`, `planning` | *Fork* de tema Jekyll en desuso. |
 
 </details>
 
@@ -130,7 +130,7 @@ flowchart LR
 
 | If you want to... | Starting point |
 | :--- | :--- |
-| **Build a collection from Zotero** | [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) *(canonical core under construction)* · current working release with install guide in [`morel-no-code-generator`](https://github.com/morelrep/morel-no-code-generator) (where [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io) currently redirects) |
+| **Build a collection from Zotero** | [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) *(canonical core under construction)* · current working release with install guide in [`MOREL-constructor`](https://github.com/morelrep/MOREL-constructor) (target of [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io)) |
 | **Explore published collections built with MOREL** | **[bibav.org](https://bibav.org)** ([`BibAV`](https://github.com/morelrep/BibAV)) · **[blawit.org](https://blawit.org)** · **[morel.la](https://morel.la)** ([`morelcoop.github.io`](https://github.com/morelrep/morelcoop.github.io)) |
 | **Extend Zotero or reconcile metadata** | [`zotero-viaf-reconciler`](https://github.com/morelrep/zotero-viaf-reconciler) *(production)* · in development: [`zotero-skin`](https://github.com/morelrep/zotero-skin), [`zotero-uploader`](https://github.com/morelrep/zotero-uploader), [`github-automator`](https://github.com/morelrep/github-automator) |
 | **Governance, contributing & citation** | [Contributing, governance & citation ↓](#contributing-governance--citation) |
@@ -138,11 +138,11 @@ flowchart LR
 ### Ecosystem Overview
 *(A full **MkDocs** portal inspired by [GLAM Workbench](https://glam-workbench.net/) is planned; see the complete Spanish tables [above](#ecosistema-morel).)*
 
-- **Core:** [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) *(canonical core under construction)* · [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io) *(redirects to `morel-no-code-generator`)* · [`morel-no-code-generator`](https://github.com/morelrep/morel-no-code-generator) *(current install guide)* · [`morelcoop.github.io`](https://github.com/morelrep/morelcoop.github.io) *(current [morel.la](https://morel.la) site; future aggregator of MOREL archives)* · [`MOREL-layout`](https://github.com/morelrep/MOREL-layout) *(legacy template)*.
+- **Core:** [`morel-no-code-generator-dev`](https://github.com/morelrep/morel-no-code-generator-dev) *(canonical core under construction)* · [`morelrep.github.io`](https://github.com/morelrep/morelrep.github.io) *(redirects to `MOREL-constructor`)* · [`MOREL-constructor`](https://github.com/morelrep/MOREL-constructor) *(current install guide; formerly `morel-no-code-generator`)* · [`morelcoop.github.io`](https://github.com/morelrep/morelcoop.github.io) *(current [morel.la](https://morel.la) site; future aggregator of MOREL archives)* · [`MOREL-layout`](https://github.com/morelrep/MOREL-layout) *(legacy template)*.
 - **Modules (in development):** [`zotero-skin`](https://github.com/morelrep/zotero-skin) *(Zotero custom layout plugin for MOREL fields)* · [`github-automator`](https://github.com/morelrep/github-automator) *(core of a plugin under construction to automate MOREL site generation from Zotero)*.
 - **Scripts & scrapers:**
   - [`zotero-viaf-reconciler`](https://github.com/morelrep/zotero-viaf-reconciler) *(production)* — Zotero metadata reconciliation against VIAF authority files.
-  - [`wa-gbAPI-gatekeeping`](https://github.com/morelrep/wa-gbAPI-gatekeeping) *(pilot)* — Python toolkit that queries Wikidata for authors matching a country's public-domain term, searches Google Books API, filters for downloadable PDFs, and exports Zotero/MOREL-ready CSVs.
+  - [`MOREL-patrimonia`](https://github.com/morelrep/MOREL-patrimonia) *(pilot; formerly `wa-gbAPI-gatekeeping`)* — Python toolkit that queries Wikidata for authors matching a country's public-domain term, searches Google Books API, filters for downloadable PDFs, and exports Zotero/MOREL-ready CSVs.
   - [`primerosl_scraper`](https://github.com/morelrep/primerosl_scraper) *(planning; `script` + `collection`)* — Python scraper extracting 23+ metadata fields from saved HTML pages of *Primeros Libros de las Américas* ([primeroslibros.org](https://primeroslibros.org)) to CSV.
   - [`Bolivar_scraper`](https://github.com/morelrep/Bolivar_scraper) *(pilot; `script` + `collection`)* — Scraper collecting records for the Bolívar corpus.
   - [`wiki-retriever`](https://github.com/morelrep/wiki-retriever) *(planning; `script` + `collection`)* — Automated data retrieval from Wikimedia / Wikidata *(collection-dependent)*.
