@@ -70,38 +70,89 @@ Before proceeding to **Prioridad 1.1 ("Preparar el repositorio")** in [README.md
 
 ---
 
+## 2026-12-19 — `zotero-skin` Resolution, Topic Tagging & Inventory Update
+
+### Completed
+- **Resolved `zotero-skin` collision non-destructively** (token lacks `delete_repo` scope):
+  - Inspected both repos: `morelrep/zotero-skin` (pushed `2026-06-03`) only contained `.gitignore`, `LICENSE`, `README.md`; `febr3s/zotero-skin` (pushed `2026-09-17`) contained the actual JavaScript project (`.gitignore`, `README.md`, `plan`, `research`, `zotero-skin`).
+  - Renamed `morelrep/zotero-skin` → `morelrep/zotero-skin-old` and archived it (preserving `LICENSE` / old `README.md`).
+  - Transferred `febr3s/zotero-skin` → `morelrep/zotero-skin`.
+  - Applied the preserved description (`Zotero Custom Layout Plugin for MOREL fields`) and topics (`module`, `production`, `zotero`, `zotero-plugin`, `nodejs`, `digital-humanities`) to `morelrep/zotero-skin`.
+- **Applied 3-layer topics to 10 repositories:**
+  - `BibAV_backup`: `meta`, `collection`, `production`, `cultural-heritage`, `digital-humanities`, `zotero`
+  - `Bolivar_scraper`: `script`, `collection`, `pilot`, `cultural-heritage`, `digital-humanities`, `zotero`
+  - `MOREL-layout`: `core`, `legacy`, `cultural-heritage`, `digital-heritage`, `zotero`
+  - `description-extractor`: `script`, `pilot`, `zotero`, `zotero-plugin`, `glam`
+  - `github-automator`: `module`, `pilot`, `zotero`, `zotero-plugin`, `nodejs`, `glam`
+  - `post_generator`: `script`, `pilot`, `cultural-heritage`, `digital-humanities`, `zotero`
+  - `primerosl_scraper`: `module`, `collection`, `planning`, `cultural-heritage`, `digital-humanities`
+  - `wa-gbAPI-gatekeeping`: `script`, `pilot`, `cultural-heritage`, `digital-humanities`, `zotero`
+  - `wiki-retriever`: `script`, `pilot`, `cultural-heritage`, `digital-humanities`, `zotero`
+  - `zotero-uploader`: `script`, `pilot`, `cultural-heritage`, `digital-humanities`, `zotero`, `zotero-plugin`
+- **`BibAVe` confirmed deleted** (already removed from [repos.txt](repos.txt)).
+- **Inspected legacy fork trees** (left unarchived pending confirmation):
+  - `morel-local-generator`: fork of already-archived `morel-theme-generator`; `0` forks.
+  - `morel-no-code-generator`: fork of already-archived `morel-theme-generator`; `10` direct forks (including `morelrep/BibAV`, `morelrep/dariah`, `morelrep/queridogeneral`).
+  - Note: GitHub archiving makes a repo read-only (blocks pushes/issues/PRs to that repo) but does **not** delete or break downstream forks—existing forks remain writable and independent.
+
+### Current Inventory Check (`morelrep`)
+- **30 repositories total** (**25 active**, **5 archived**):
+  - Archived (5): `morel-theme-generator`, `morel-theme`, `morel-theme-generator-test`, `content-creator`, `zotero-skin-old`.
+  - Untagged active (1): `medios-resistencia`.
+- **Moved / missing since 2026-12-18 evening:**
+  - `name_extractor` is now back at `febr3s/name_extractor`.
+  - `LinkedArt` is no longer present under `morelrep` (could not be resolved via GraphQL).
+
+---
+
+## 2026-12-21 — `Governance` Tagged, `medios-resistencia` Transferred & `morel-local-generator` Archived
+
+### Completed
+- Tagged `morelrep/Governance` (`PUBLIC`, active) with `governance`, `meta`, `open-source`, `production`.
+- Verified `morelrep/medios-resistencia` was detached from the `morel-no-code-generator` fork tree (`isFork: false`, `parent: null`), then transferred it to **`febr3s/medios-resistencia`** (`PUBLIC`, active) via `POST /repos/morelrep/medios-resistencia/transfer`.
+- Archived `morelrep/morel-local-generator` (`isArchived: true`, `forkCount: 0`). Left `morelrep/morel-no-code-generator` active (`isArchived: false`, `forkCount: 10`) because it still holds current install instructions.
+- Verified `morelrep` now has **29 repositories total** (**23 active**, **6 archived**) — **0 untagged repositories remain**.
+
+---
+
 ## Next Steps
 
 ### 1. Transfer 13 Repositories from `febr3s` to `morelrep`
 
-12 of 13 repositories were transferred on **2026-12-18** via `gh api --method POST repos/febr3s/<repo>/transfer -f new_owner=morelrep`. Only `zotero-skin` remains under `febr3s` pending collision resolution.
+All 13 transfers were executed via `gh api --method POST repos/febr3s/<repo>/transfer -f new_owner=morelrep` (12 on **2026-12-18**, `zotero-skin` on **2026-12-19**).
 
 | Done | Repository | Language | Fork | Description | Transfer URL | Notes |
 | :---: | --- | --- | :---: | --- | --- | --- |
-| [x] | `MOREL-layout` | HTML | No | MOREL layout | https://github.com/febr3s/MOREL-layout/transfer | Transferred via `gh api` |
-| [x] | `name_extractor` | Python | No | Python script to generate an index of places from a digitized book | https://github.com/febr3s/name_extractor/transfer | Transferred via `gh api` |
-| [x] | `primerosl_scraper` | HTML | No | A scraper to store records for the digital collection Primeros Libros de las Américas | https://github.com/febr3s/primerosl_scraper/transfer | Transferred via `gh api` |
-| [x] | `Bolivar_scraper` | Python | No | *(none)* | https://github.com/febr3s/Bolivar_scraper/transfer | Transferred via `gh api` |
-| [x] | `description-extractor` | Python | No | *(none)* | https://github.com/febr3s/description-extractor/transfer | Transferred via `gh api` |
-| [x] | `wa-gbAPI-gatekeeping` | Python | No | Working around Google Books API gatekeeping | https://github.com/febr3s/wa-gbAPI-gatekeeping/transfer | Transferred via `gh api` |
-| [x] | `zotero-uploader` | JavaScript | No | Script to upload attachments to Archive.org using Zotero | https://github.com/febr3s/zotero-uploader/transfer | Transferred via `gh api` |
-| [ ] | `zotero-skin` | JavaScript | No | *(none)* | https://github.com/febr3s/zotero-skin/transfer | **Name collision:** `morelrep/zotero-skin` already exists (`lang=-`, already tagged). Compare and resolve before transferring. |
-| [x] | `wiki-retriever` | Python | No | *(none)* | https://github.com/febr3s/wiki-retriever/transfer | Transferred via `gh api` |
-| [x] | `github-automator` | JavaScript | No | *(none)* | https://github.com/febr3s/github-automator/transfer | Transferred via `gh api` |
-| [x] | `post_generator` | Python | No | *(none)* | https://github.com/febr3s/post_generator/transfer | Transferred via `gh api` |
-| [x] | `BibAV_backup` | — | No | Automatic backup for the group library behind bibav.org | https://github.com/febr3s/BibAV_backup/transfer | Transferred via `gh api` |
-| [x] | `LinkedArt` | XSLT | Yes | Transforming IMA objects, creators, and exhibitions data to the Linked Art data model. | https://github.com/febr3s/LinkedArt/transfer | Transferred via `gh api` |
+| [x] | `MOREL-layout` | HTML | No | MOREL layout | https://github.com/febr3s/MOREL-layout/transfer | Transferred & tagged |
+| [x] | `name_extractor` | Python | No | Python script to generate an index of places from a digitized book | https://github.com/febr3s/name_extractor/transfer | Transferred 2026-12-18; currently resolves to `febr3s/name_extractor` |
+| [x] | `primerosl_scraper` | HTML | No | A scraper to store records for the digital collection Primeros Libros de las Américas | https://github.com/febr3s/primerosl_scraper/transfer | Transferred & tagged |
+| [x] | `Bolivar_scraper` | Python | No | *(none)* | https://github.com/febr3s/Bolivar_scraper/transfer | Transferred & tagged |
+| [x] | `description-extractor` | Python | No | *(none)* | https://github.com/febr3s/description-extractor/transfer | Transferred & tagged |
+| [x] | `wa-gbAPI-gatekeeping` | Python | No | Working around Google Books API gatekeeping | https://github.com/febr3s/wa-gbAPI-gatekeeping/transfer | Transferred & tagged |
+| [x] | `zotero-uploader` | JavaScript | No | Script to upload attachments to Archive.org using Zotero | https://github.com/febr3s/zotero-uploader/transfer | Transferred & tagged |
+| [x] | `zotero-skin` | JavaScript | No | Zotero Custom Layout Plugin for MOREL fields | https://github.com/febr3s/zotero-skin/transfer | Transferred & tagged; previous placeholder archived as `morelrep/zotero-skin-old` |
+| [x] | `wiki-retriever` | Python | No | *(none)* | https://github.com/febr3s/wiki-retriever/transfer | Transferred & tagged |
+| [x] | `github-automator` | JavaScript | No | *(none)* | https://github.com/febr3s/github-automator/transfer | Transferred & tagged |
+| [x] | `post_generator` | Python | No | *(none)* | https://github.com/febr3s/post_generator/transfer | Transferred & tagged |
+| [x] | `BibAV_backup` | — | No | Automatic backup for the group library behind bibav.org | https://github.com/febr3s/BibAV_backup/transfer | Transferred & tagged |
+| [x] | `LinkedArt` | XSLT | Yes | Transforming IMA objects, creators, and exhibitions data to the Linked Art data model. | https://github.com/febr3s/LinkedArt/transfer | Transferred 2026-12-18; no longer present in `morelrep` |
 
 ### 2. Apply Topics & Clean Up Organization Inventory
-- [ ] Resolve the `zotero-skin` collision (`febr3s/zotero-skin` vs. `morelrep/zotero-skin`) and transfer/consolidate as appropriate. <!-- febr3s/zotero-skin is the correct repo, use that -->
-- [ ] Decide on and apply topics for all **14** currently untagged active repos: `medios-resistencia`, `Governance`, and the 12 newly transferred repositories (`BibAV_backup`, `Bolivar_scraper`, `LinkedArt`, `MOREL-layout`, `description-extractor`, `github-automator`, `name_extractor`, `post_generator`, `primerosl_scraper`, `wa-gbAPI-gatekeeping`, `wiki-retriever`, `zotero-uploader`) using the 3-layer taxonomy (`role`, `lifecycle`, `domain`). <!-- Answered in the prompt -->
-- [ ] Confirm status of `BibAVe` (deleted, renamed, or moved elsewhere) and update [repos.txt](repos.txt) accordingly. <!-- Deleted -->
-- [ ] Update local git remotes (`git remote set-url origin https://github.com/morelrep/<repo>.git`) for any transferred repos cloned locally. <!-- I'll do it as needed -->
-- [ ] Archive remaining active `legacy` repos (`morel-local-generator`, `morel-no-code-generator`) if ready.<!-- To my understanding, archiving them affects the fork tree to which they belong -->
-- [ ] Optionally remove the 4 extra topics on archived `morel-theme-generator`. <!-- What? -->
-- [ ] Optionally create `morelrep/.github/profile/README.md` with an overview table of the consolidated organization (deciding whether to omit private `store-guides`). <!-- Awesome, but later -->
+- [x] Resolve the `zotero-skin` collision (`febr3s/zotero-skin` moved to `morelrep/zotero-skin`; old placeholder renamed to `morelrep/zotero-skin-old` and archived — optionally copy `LICENSE` and delete the archived repo in GitHub UI later).
+- [x] Apply topics to the 10 specified repos (`BibAV_backup`, `Bolivar_scraper`, `MOREL-layout`, `description-extractor`, `github-automator`, `post_generator`, `primerosl_scraper`, `wa-gbAPI-gatekeeping`, `wiki-retriever`, `zotero-uploader`).
+- [x] Apply topics to `morelrep/Governance` (`governance`, `meta`, `open-source`, `production`).
+- [x] Transferred detached `morelrep/medios-resistencia` → `febr3s/medios-resistencia`. (**0** untagged repos remain in `morelrep`.)
+- [x] Confirm status of `BibAVe` (deleted; removed from [repos.txt](repos.txt)).
+- [ ] Update local git remotes as needed (`git remote set-url origin https://github.com/morelrep/<repo>.git`) — *user will handle as needed*.
+- [x] Archive `morelrep/morel-local-generator` (`forkCount: 0`).
+- [ ] Move install instructions from `morelrep/morel-no-code-generator` into canonical `core` repo **`morelrep.github.io`**, then decide on archiving `morel-no-code-generator`.
+- [ ] *(Optional)* Review pre-existing extra topics on archived `morel-theme-generator` (`content-management`, `digital-humanities`, `metadata`, `zotero`) — *safe to leave as-is*.
 
-### 3. Proceed to Prioridad 1.1 ("Preparar el repositorio")
+### 3. Org Profile README & Ecosystem Index (Before Prioridad 1.1)
+- [ ] Review and refine bilingual draft [org-profile-README.md](org-profile-README.md) (Spanish first with `#english-version` anchor link; excludes private `store-guides`), then publish to `morelrep/.github/profile/README.md`.
+- [ ] Plan and build an **MkDocs** ecosystem index site inspired by [GLAM Workbench](https://glam-workbench.net/) in `morelrep.github.io` to unify tools, extensions, pipelines, collections, and documentation.
+
+### 4. Proceed to Prioridad 1.1 ("Preparar el repositorio")
 Once the organization is consolidated and tagged, move on to **Prioridad 1** in [README.md](README.md):
 - [ ] `0.` Audit the main repository.
 - [ ] `1.` Add the 4 essential community files (`LICENSE`, `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`).

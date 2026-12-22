@@ -4,7 +4,9 @@ Algunas ideas que tengo pensadas:
     - Crear bibliotecas MOREL con grupos Zotero de potenciales usuarios y contribuyentes:
         - Semana HD
         - DARIAH-EU
+        - Code4Lib
         - https://www.zotero.org/groups/667230/edition_humboldt_digital_avh-r
+        - https://www.zotero.org/groups/2171423/collections_as_data_-_projects_initiatives_readings_tools_datasets
         - https://www.zotero.org/groups/1647219/digital-history-unm
         - https://www.zotero.org/groups/2216280/histria_digital
         - https://www.zotero.org/groups/2486238/artes_digital_scholarship_community
@@ -14,6 +16,12 @@ Algunas ideas que tengo pensadas:
         - https://www.zotero.org/groups/30/digital_humanities
         - https://www.zotero.org/groups/2270307/digital_art_history_pk_copy
         - https://www.zotero.org/groups/2270307/digital_art_history_pk_copy
+    - Indexar
+      - Indexar cada herramienta y proyecto en Zenodo
+      - Hacer pull requests con la herramienta a awesome lists in GitHub
+      - Glam Lab https://docs.google.com/forms/d/10FbapDkvv5pP3O2DwbYTgDCeB-pfUWV6iy2ad90kQKo/viewform?edit_requested=true (para proyectos)
+      - AI4LAM https://ai4lam.org/community-participation-form/
+    - Crear un GLAM Lab
     - Postear en LinkedIN a nombre personal
     - Postear en BlueSky a nombre personal
     - Postear en Reddit, en:
